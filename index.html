@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Qt3zPpIVkyKsfRWq2i9Yfyv/DijUQCJhnivpHbeRo/o=' 'sha256-zWopOHgyTrbDwPvQt2tAaYkWmhYb22qLPv57yLqAEPY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.workers.dev wss://*.workers.dev https://discord.com https://cdn.discordapp.com wss://api.lanyard.rest; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-tOFeLuxsIJO+vqB9mrzG1TxhzmuO5tJkLYavkIrv1Sg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.workers.dev wss://*.workers.dev https://discord.com https://cdn.discordapp.com wss://api.lanyard.rest; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -146,16 +146,6 @@ section.on .card{animation:cIn .65s calc(var(--i,0)*80ms + .2s) cubic-bezier(.2,
 .mp{animation:fadeUp .7s 1.4s backwards}
 .mp .fab.on svg{animation:beat 1s ease-in-out infinite}
 .rp{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--red2);pointer-events:none;z-index:300;animation:rp .6s ease-out forwards}
-#ld{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
-#ld.out{opacity:0;visibility:hidden}
-.ldi{text-align:center}
-.ldw{position:relative;width:96px;height:96px;margin:0 auto}
-.ldr{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--red2);animation:spin 1s linear infinite}
-.ldw img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:auto;max-height:44px;object-fit:contain}
-.ldn{font-size:32px;font-weight:800;margin-top:16px;letter-spacing:2px;animation:glow 1.6s ease-in-out infinite}
-.ldb{width:180px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin:16px auto 0;overflow:hidden}
-.ldb i{display:block;height:100%;background:linear-gradient(90deg,transparent,var(--red2),transparent);animation:ldb 1.1s linear infinite}
-.ldhint{max-width:290px;margin:18px auto 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);color:var(--mute);font-size:13px;line-height:1.6;opacity:0;animation:ldhintshow .3s ease 4s forwards}@keyframes ldhintshow{to{opacity:1}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}}
 @keyframes cIn{from{opacity:0;transform:translateY(30px) scale(.94)}}
@@ -173,7 +163,7 @@ section.on .card{animation:cIn .65s calc(var(--i,0)*80ms + .2s) cubic-bezier(.2,
 @keyframes fade{from{opacity:0}}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
 @keyframes rp{to{transform:scale(7);opacity:0}}
-@keyframes ldb{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+}
 .dot{display:block;flex:none;border-radius:50%}
 .me{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:5px 14px 5px 5px;border-radius:30px;cursor:pointer;max-width:210px;text-align:left}
 .me[hidden]{display:none}
@@ -308,7 +298,6 @@ main{width:100%;}
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas><div id="cg" aria-hidden="true"></div>
-<div id="ld"><div class="ldi"><div class="ldw" id="ldw"><div class="ldr"></div></div><div class="ldn" id="ldn">WaekNaew</div><div class="ldb"><i></i></div><div class="ldhint">หากหน้านี้ยังไม่เปลี่ยนหลังจากรอสักครู่ แสดงว่าตัวแสดงตัวอย่างไฟล์อาจไม่รองรับ JavaScript กรุณาอัปโหลดเว็บไซต์ไปยังโฮสต์ แล้วเปิดผ่านลิงก์ HTTPS</div></div></div>
 <header>
   <div class="logo" id="logo"></div>
   <button class="login" id="login"><span id="loginTxt">เข้าสู่ระบบ</span></button><button class="me" id="me" hidden></button>
@@ -325,7 +314,6 @@ main{width:100%;}
 
 <script type="application/json" id="wn-settings">{"api":""}</script>
 <script type="application/json" id="wn-config">{}</script>
-<script>(function(){var done=false;function hide(){if(done)return;done=true;var n=document.getElementById("ld");if(n){n.classList.add("out");setTimeout(function(){if(n.parentNode)n.remove()},700)}}window.__waeknaewHideLoader=hide;setTimeout(hide,6500);window.addEventListener("error",hide,{once:true});})();</script>
 <script>
 const KEY="wn_cfg_v2";
 /* โหมดโฮสต์: บนเว็บจริง (GitHub Pages) หลังบ้านถูกปิด เนื้อหามาจาก config.json ใน repo */
@@ -658,10 +646,7 @@ $("me").onclick=()=>{$("pf").hidden=false;drawPf()};
 $("pf").onclick=e=>{if(e.target===$("pf"))$("pf").hidden=true};
 /* Lightweight animations: stop the canvas loop when disabled or the tab is hidden. */
 (function(){
-  $("ldn").textContent=cfg.name;if(cfg.logo)$("ldw").append(el("img",{src:cfg.logo,alt:""}));
-  const hide=window.__waeknaewHideLoader||(()=>{const l=$("ld");if(l){l.classList.add("out");setTimeout(()=>l.remove(),700)}});
-  setTimeout(hide,850);
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const cg=$("cg");if(matchMedia("(pointer:fine)").matches)addEventListener("pointermove",e=>{cg.style.opacity=1;cg.style.transform="translate("+(e.clientX-180)+"px,"+(e.clientY-180)+"px)"},{passive:true});
   const cv=$("fx"),x=cv&&cv.getContext("2d");if(!x)return;let W=0,H=0,P=[],raf=0;
   const mk=()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,v:Math.random()*.5+.2,d:Math.random()*6.28,a:Math.random()*.45+.25});
