@@ -1,0 +1,1 @@
+(function(){var done=false;function hide(){if(done)return;done=true;var n=document.getElementById("ld");if(n){n.classList.add("out");setTimeout(function(){if(n.parentNode)n.remove()},700)}}window.__waeknaewHideLoader=hide;setTimeout(hide,6500);window.addEventListener("error",hide,{once:true});})();
